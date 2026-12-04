@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tidewater — Pre-Token Launch Radar</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-left">
+      <div class="brand">
+        <svg class="brand-mark" width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+          <rect x="1" y="1" width="24" height="24" rx="6" fill="#0F6E6E"/>
+          <circle cx="13" cy="13" r="7.5" fill="none" stroke="#B2DFDB" stroke-width="1.4" stroke-dasharray="3 2"/>
+          <circle cx="13" cy="13" r="3.5" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
+          <line x1="13" y1="13" x2="19.5" y2="7.5" stroke="#FCD34D" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="13" cy="13" r="1.6" fill="#FFFFFF"/>
+        </svg>
+        <div>
+          <div class="brand-name">TIDEWATER</div>
+          <div class="brand-sub">Pre-Token Launch Radar</div>
+        </div>
+      </div>
+      <nav class="universe-tabs" id="universeTabs" aria-label="Universe views"></nav>
+    </div>
+    <div class="masthead-right" id="provenanceBadge"></div>
+  </header>
+
+  <main class="shell">
+    <section class="kpi-strip" id="kpiStrip" aria-label="Key metrics"></section>
+
+    <section class="analytics-grid" id="analyticsGrid">
+      <div class="panel scatter-panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Calibration &amp; Implied Launch Valuation</h2>
+            <span class="panel-sub" id="scatterSub"></span>
+          </div>
+          <div class="legend" id="scatterLegend">
+            <span class="leg-item"><i class="dot dot-comp"></i>Trading Comps</span>
+            <span class="leg-item"><i class="dot dot-wl"></i>Watchlist</span>
+            <span class="leg-item"><i class="dot dot-early"></i>Early Finds</span>
+          </div>
+        </div>
+        <div class="scatter-wrap" id="scatterWrap"></div>
+      </div>
+
+      <div class="panel integrity-panel" id="integrityPanel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Model Integrity &amp; Split-Half Validation</h2>
+            <span class="panel-sub">Empirical calibration on trading comparables; out-of-sample term selection</span>
+          </div>
+        </div>
+        <div class="formula-box" id="formulaBox"></div>
+        <div class="val-table-wrap" id="validationWrap"></div>
+        <p class="limitations" id="limitationsText"></p>
+      </div>
+    </section>
+
+    <section class="toolbar" id="filterToolbar" aria-label="Board filters">
+      <div class="scope-pills" id="scopePills"></div>
+      <div class="filter-controls">
+        <input type="search" id="searchInput" class="ctrl ctrl-search" placeholder="Search protocol, slug, chain..." aria-label="Search protocols">
+        <select id="categorySelect" class="ctrl" aria-label="Filter by category"></select>
+        <select id="chainSelect" class="ctrl" aria-label="Filter by chain"></select>
+        <select id="tvlSelect" class="ctrl" aria-label="Filter by TVL range">
+          <option value="all">TVL: All ($5M+)</option>
+          <option value="500m">$500M+</option>
+          <option value="50m_500m">$50M - $500M</option>
+          <option value="20m_50m">$20M - $50M</option>
+          <option value="5m_20m">$5M - $20M</option>
+        </select>
+        <select id="sortSelect" class="ctrl" aria-label="Sort rows">
+          <option value="rank">Sort: Model Rank</option>
+          <option value="tvl">Sort: TVL (High-Low)</option>
+          <option value="growth">Sort: 7d Growth</option>
+          <option value="age">Sort: Age (Days)</option>
+          <option value="ratio">Sort: Implied / TVL</option>
+        </select>
+        <button type="button" id="resetBtn" class="btn-reset">Reset</button>
+      </div>
+      <div class="filter-summary" id="filterSummary"></div>
+    </section>
+
+    <section class="board-panel">
+      <div class="table-wrap" id="tableWrap"></div>
+    </section>
+  </main>
+
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="detail-drawer" id="detailDrawer" aria-label="Protocol detail" hidden></aside>
+
+  <script src="../data.js"></script>
+  <script src="model.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
